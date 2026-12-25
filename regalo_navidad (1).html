@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102b25" />
+  <title>Un regalo para ti ❤️</title>
+  <style>
+    :root {
+      --forest: #102b25;
+      --forest-2: #183c32;
+      --pine: #245342;
+      --cream: #fff4df;
+      --paper: #fffaf0;
+      --gold: #e5bd70;
+      --gold-light: #f5dca4;
+      --wine: #8e263e;
+      --rose: #c94c68;
+      --ink: #4d2930;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(73, 119, 87, .35), transparent 40%),
+        radial-gradient(ellipse at 50% 100%, rgba(9, 22, 20, .7), transparent 55%),
+        linear-gradient(145deg, #0b211d, var(--forest) 48%, #142d27);
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      opacity: .16;
+      background-image: radial-gradient(rgba(255,255,255,.7) .7px, transparent .7px);
+      background-size: 27px 27px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+    body::after {
+      background: linear-gradient(90deg, rgba(0,0,0,.14), transparent 18%, transparent 82%, rgba(0,0,0,.14));
+    }
+
+    .snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+    .snow span {
+      position: absolute;
+      top: -12px;
+      left: var(--left);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: rgba(255, 247, 225, var(--opacity));
+      box-shadow: 0 0 8px rgba(255,255,255,.3);
+      animation: fall var(--duration) linear var(--delay) infinite;
+    }
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 110vh, 0); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 32px, 920px);
+      margin: 0 auto;
+      padding: 34px 0 54px;
+      text-align: center;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      color: var(--gold-light);
+      font: 700 .72rem/1.2 Arial, sans-serif;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      opacity: .92;
+    }
+    .topline::before, .topline::after {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .topline::after { transform: rotate(180deg); }
+
+    h1 {
+      margin: 20px 0 9px;
+      color: var(--cream);
+      font-size: clamp(2.5rem, 7vw, 4.8rem);
+      font-weight: 500;
+      line-height: 1.03;
+      text-shadow: 0 4px 22px rgba(0,0,0,.27);
+    }
+    h1 span { color: var(--gold-light); font-style: italic; }
+
+    .intro {
+      margin: 0 auto;
+      max-width: 520px;
+      color: rgba(255,244,223,.78);
+      font-size: clamp(1rem, 2.5vw, 1.16rem);
+      line-height: 1.65;
+    }
+
+    .scene {
+      position: relative;
+      min-height: 400px;
+      display: grid;
+      place-items: center;
+      margin: 14px auto 0;
+      isolation: isolate;
+    }
+    .glow {
+      position: absolute;
+      width: min(70vw, 480px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(231,190,112,.14), rgba(201,76,104,.07) 38%, transparent 70%);
+      filter: blur(5px);
+      z-index: -1;
+    }
+
+    .gift-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: grid;
+      place-items: center;
+      margin-top: 3px;
+      filter: drop-shadow(0 23px 22px rgba(0,0,0,.33));
+      transition: transform .5s ease;
+    }
+    .gift-wrap:hover { transform: translateY(-5px); }
+    .gift-button {
+      position: relative;
+      width: 220px;
+      height: 200px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gift-button:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 12px; border-radius: 14px; }
+    .gift-box {
+      position: absolute;
+      left: 14px;
+      bottom: 0;
+      width: 192px;
+      height: 137px;
+      border: 1px solid rgba(255,230,178,.42);
+      border-radius: 5px 5px 10px 10px;
+      background: linear-gradient(110deg, #8e263e, #b23a52 50%, #7b2037);
+      box-shadow: inset 0 2px 12px rgba(255,255,255,.12), inset 0 -9px 16px rgba(55,0,15,.18);
+    }
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 75px;
+      height: 100%;
+      width: 40px;
+      background: linear-gradient(90deg, #e5bd70, #f7dca2 50%, #d5a650);
+      box-shadow: 0 0 7px rgba(0,0,0,.12);
+    }
+    .gift-box::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 22px;
+      height: 2px;
+      background: rgba(255,255,255,.12);
+    }
+    .gift-lid {
+      position: absolute;
+      z-index: 2;
+      left: 5px;
+      top: 34px;
+      width: 210px;
+      height: 42px;
+      border: 1px solid rgba(255,237,197,.5);
+      border-radius: 6px;
+      background: linear-gradient(110deg, #a72f49, #c4475e 50%, #8b253c);
+      box-shadow: inset 0 3px 8px rgba(255,255,255,.14);
+      transform-origin: 15% 90%;
+      transition: transform .9s cubic-bezier(.2,.8,.2,1), top .9s ease;
+    }
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      left: 84px;
+      top: 0;
+      width: 40px;
+      height: 100%;
+      background: linear-gradient(90deg, #d5a650, #f7dca2 50%, #d5a650);
+    }
+    .bow {
+      position: absolute;
+      z-index: 3;
+      left: 86px;
+      top: 5px;
+      width: 48px;
+      height: 40px;
+      transition: transform .7s ease, opacity .5s ease;
+    }
+    .bow::before, .bow::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      width: 25px;
+      height: 21px;
+      border: 5px solid var(--gold-light);
+      border-radius: 80% 80% 30% 80%;
+      box-shadow: 0 2px 5px rgba(0,0,0,.16);
+    }
+    .bow::before { left: -1px; transform: rotate(25deg); }
+    .bow::after { right: -1px; transform: scaleX(-1) rotate(25deg); }
+    .bow i {
+      position: absolute;
+      top: 20px;
+      left: 19px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #f9e2ae;
+      z-index: 2;
+    }
+    .gift-hint {
+      position: absolute;
+      width: 240px;
+      left: 50%;
+      bottom: -42px;
+      transform: translateX(-50%);
+      color: var(--gold-light);
+      font: 700 .72rem Arial, sans-serif;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      transition: opacity .3s ease;
+    }
+
+    .gift-wrap.open .gift-lid { transform: translate(-5px, -94px) rotate(-23deg); }
+    .gift-wrap.open .bow { transform: translateY(-95px) rotate(-15deg); opacity: 0; }
+    .gift-wrap.open .gift-box { box-shadow: inset 0 2px 12px rgba(255,255,255,.12), inset 0 18px 26px rgba(24,8,14,.45); }
+    .gift-wrap.open { transform: translateY(7px); }
+    .gift-wrap.open .gift-hint { opacity: 0; }
+
+    .letter {
+      width: min(100%, 610px);
+      margin: -3px auto 0;
+      padding: 0 24px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(20px) scale(.97);
+      transition: max-height 1.1s ease, opacity .7s ease .18s, transform .8s ease .1s, padding .6s ease;
+    }
+    .letter.show {
+      max-height: 1100px;
+      padding: 18px 24px 24px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .letter-paper {
+      position: relative;
+      padding: clamp(25px, 5vw, 43px) clamp(22px, 6vw, 54px);
+      color: var(--ink);
+      text-align: center;
+      border: 1px solid rgba(163,121,65,.5);
+      border-radius: 5px;
+      background:
+        radial-gradient(ellipse at 10% 0%, rgba(232,202,147,.24), transparent 38%),
+        radial-gradient(ellipse at 95% 100%, rgba(232,202,147,.22), transparent 35%),
+        repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(120,82,54,.045) 35px),
+        var(--paper);
+      box-shadow: 0 16px 35px rgba(0,0,0,.25);
+    }
+    .letter-paper::before, .letter-paper::after {
+      content: "✦";
+      position: absolute;
+      color: #b58a4c;
+      font-size: 1.1rem;
+      opacity: .8;
+    }
+    .letter-paper::before { top: 15px; left: 17px; }
+    .letter-paper::after { right: 17px; bottom: 13px; }
+    .letter-kicker {
+      margin: 0 0 19px;
+      color: #9b6e3d;
+      font: 700 .67rem Arial, sans-serif;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    .message {
+      margin: 0;
+      font-size: clamp(1.15rem, 3vw, 1.42rem);
+      line-height: 1.82;
+    }
+    .signature {
+      margin: 21px 0 0;
+      color: var(--wine);
+      font-size: 1.7rem;
+      font-style: italic;
+    }
+    .photo-section {
+      width: min(100%, 390px);
+      margin: 27px auto 3px;
+    }
+    .photo-heading {
+      margin: 0 0 11px;
+      color: #9b6e3d;
+      font: 700 .67rem Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .photo-frame {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 9px solid #fffdf7;
+      border-bottom-width: 25px;
+      border-radius: 3px;
+      background:
+        linear-gradient(rgba(255,250,240,.72), rgba(255,250,240,.72)),
+        repeating-linear-gradient(45deg, #eadcc3 0 10px, #f4ead9 10px 20px);
+      box-shadow: 0 7px 19px rgba(65,39,26,.2), 0 0 0 1px rgba(163,121,65,.25);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .photo-frame:hover {
+      transform: translateY(-2px) rotate(-.5deg);
+      box-shadow: 0 11px 23px rgba(65,39,26,.24), 0 0 0 1px rgba(163,121,65,.32);
+    }
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-placeholder {
+      display: none;
+      position: absolute;
+      inset: 0;
+      justify-items: center;
+      align-content: center;
+      gap: 8px;
+      padding: 15px;
+      color: #986b51;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .photo-placeholder .camera { font-size: 2.1rem; }
+    .photo-placeholder strong { font-size: .9rem; letter-spacing: .04em; }
+    .photo-placeholder small {
+      color: #a7866e;
+      font-size: .72rem;
+    }
+    .photo-caption {
+      margin: 9px 0 0;
+      color: #9b7562;
+      font-size: .88rem;
+      font-style: italic;
+    }
+    .close-note {
+      margin: 14px 0 0;
+      color: rgba(255,244,223,.68);
+      font: .72rem Arial, sans-serif;
+      letter-spacing: .06em;
+    }
+
+    .decor {
+      position: absolute;
+      color: rgba(232,190,112,.88);
+      pointer-events: none;
+    }
+    .heart { color: #dc7182; text-shadow: 0 0 14px rgba(220,113,130,.35); animation: float 4s ease-in-out infinite; }
+    .heart.one { left: 8%; top: 26%; font-size: 27px; }
+    .heart.two { right: 9%; top: 20%; font-size: 19px; animation-delay: -1.5s; }
+    .heart.three { right: 16%; bottom: 15%; font-size: 25px; animation-delay: -2.4s; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-12px) rotate(8deg); } }
+
+    .rose {
+      position: absolute;
+      width: 66px;
+      height: 94px;
+      opacity: .88;
+      filter: drop-shadow(0 8px 7px rgba(0,0,0,.2));
+    }
+    .rose.left { left: 4%; bottom: 5%; transform: rotate(-13deg) scale(.9); }
+    .rose.right { right: 3%; bottom: 7%; transform: rotate(14deg) scale(.82); }
+    .rose .stem { position: absolute; width: 3px; height: 62px; left: 33px; top: 28px; background: linear-gradient(#6c9b69,#315b42); border-radius: 3px; transform: rotate(5deg); }
+    .rose .leaf { position: absolute; width: 22px; height: 11px; top: 61px; left: 13px; background: #56845a; border-radius: 100% 0 100% 0; transform: rotate(22deg); }
+    .rose .leaf.second { left: 34px; top: 72px; transform: scaleX(-1) rotate(22deg); }
+    .rose .bloom { position: absolute; top: 3px; left: 13px; width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 50% 49%, #6f1a34 0 12%, #9a2442 13% 29%, #cf536d 30% 48%, #9d2947 49% 65%, #d7667b 66%); box-shadow: inset 0 0 0 3px rgba(255,190,190,.12); }
+    .rose .bloom::before, .rose .bloom::after { content: ""; position: absolute; width: 25px; height: 25px; border-radius: 50%; background: #b93656; }
+    .rose .bloom::before { left: -3px; top: 10px; }
+    .rose .bloom::after { right: -3px; top: 8px; background: #d85f77; }
+
+    .scout-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 28px auto 0;
+      color: rgba(235,207,155,.75);
+      font: .65rem Arial, sans-serif;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .scout-strip .line { width: min(12vw, 65px); height: 1px; background: linear-gradient(90deg, transparent, rgba(229,189,112,.7)); }
+    .scout-strip .line:last-child { transform: rotate(180deg); }
+    .scout-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(229,189,112,.6);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font-size: 1rem;
+      letter-spacing: 0;
+      box-shadow: 0 0 18px rgba(229,189,112,.1);
+    }
+
+    .bottom-details {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      width: min(100%, 750px);
+      margin: 10px auto 0;
+      opacity: .76;
+    }
+    .tent { width: 76px; height: 58px; }
+    .campfire { width: 66px; height: 66px; }
+    .bottom-caption {
+      margin: 0 12px 9px;
+      color: rgba(255,244,223,.6);
+      font-size: .82rem;
+      font-style: italic;
+    }
+    .footer {
+      margin-top: 13px;
+      color: rgba(255,244,223,.48);
+      font: .65rem Arial, sans-serif;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 560px) {
+      .page { padding-top: 27px; }
+      .scene { min-height: 345px; margin-top: 0; }
+      .gift-wrap, .gift-button { transform: scale(.88); }
+      .gift-wrap:hover { transform: scale(.88) translateY(-4px); }
+      .gift-wrap.open { transform: scale(.88) translateY(7px); }
+      .rose.left { left: -4%; transform: rotate(-13deg) scale(.65); }
+      .rose.right { right: -5%; transform: rotate(14deg) scale(.61); }
+      .heart.one { left: 1%; top: 20%; }
+      .heart.two { right: 2%; top: 17%; }
+      .heart.three { right: 7%; bottom: 11%; }
+      .letter.show { padding-left: 8px; padding-right: 8px; }
+      .bottom-details { margin-top: 2px; }
+      .tent { width: 60px; }
+      .campfire { width: 54px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true" id="snow"></div>
+
+  <main class="page">
+    <div class="topline">Una pequeña sorpresa</div>
+    <h1>Feliz Navidad, <span>MI AMORCITOOOO 🥰🥰❤️❤️ </span></h1>
+    <p class="intro">Hay regalos que no caben debajo del árbol…<br />este es uno de ellos. ❤️</p>
+
+    <section class="scene" aria-label="Regalo navideño">
+      <div class="glow"></div>
+      <span class="decor heart one">♥</span>
+      <span class="decor heart two">♥</span>
+      <span class="decor heart three">♥</span>
+
+      <div class="rose left" aria-hidden="true">
+        <div class="stem"></div><div class="leaf"></div><div class="leaf second"></div><div class="bloom"></div>
+      </div>
+      <div class="rose right" aria-hidden="true">
+        <div class="stem"></div><div class="leaf"></div><div class="leaf second"></div><div class="bloom"></div>
+      </div>
+
+      <div class="gift-wrap" id="giftWrap">
+        <button class="gift-button" id="giftButton" type="button" aria-label="Abrir el regalo" aria-expanded="false" aria-controls="loveLetter">
+          <div class="gift-box"></div>
+          <div class="gift-lid"></div>
+          <div class="bow"><i></i></div>
+        </button>
+        <div class="gift-hint">Toca para abrir</div>
+      </div>
+    </section>
+
+    <section class="letter" id="loveLetter" aria-live="polite" aria-hidden="true">
+      <div class="letter-paper">
+        <p class="letter-kicker">Con todo mi cariño · para noviecita bonita divina pesosaa</p>
+        <p class="message">feliz navidad mi amorcito de mi vida encantadora, eres la mejor noviecita que he podido tener, gracias por estar a mi lado, las 2 navidades que he pasado junto a ti han sido mágicas y hermosas.<br /><br />Que sean mas navidades juntos mi vida, te amo con todo mi corazón!</p>
+        <p class="signature">♥</p>
+        <div class="photo-section">
+          <p class="photo-heading">Un recuerdo nuestro de no hace mucho 🙈</p>
+          <div class="photo-frame">
+            <img src="foto.jpg" alt="Nuestra foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <span class="photo-placeholder">
+              <span class="camera">📷</span>
+              <strong>Agrega tu foto aquí</strong>
+              <small>Cambia el nombre del archivo en el código</small>
+            </span>
+          </div>
+          <p class="photo-caption">Un recuerdo que siempre quiero guardar en mi corazoncitooo♥</p>
+        </div>
+      </div>
+      <p class="close-note">Un abrazo de oso perezoso, hoy y en todas todas toditas todas las navidades que vienen mi amorcitooo de mi vidaaa 😍😍.</p>
+    </section>
+
+    <div class="scout-strip" aria-label="Detalle scout">
+      <span class="line"></span> 
+      <span class="scout-mark" title="Siempre listos">⚜</span>
+      <span>Siempre juntos</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="bottom-details" aria-hidden="true">
+      <svg class="tent" viewBox="0 0 100 75" fill="none">
+        <path d="M8 66 48 8 91 66H8Z" stroke="#d7b879" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="m48 8 2 58M49 66l15-24 15 24" stroke="#d7b879" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M8 66h83" stroke="#d7b879" stroke-width="2" stroke-linecap="round"/>
+        <path d="m26 41 22 25" stroke="#d7b879" stroke-width="1.5" opacity=".55"/>
+      </svg>
+      <p class="bottom-caption">Bajo el mismo cielo, junto a la misma fogata.</p>
+      <svg class="campfire" viewBox="0 0 80 80" fill="none">
+        <path d="m18 65 43-22M20 44l42 22" stroke="#bd8b58" stroke-width="5" stroke-linecap="round"/>
+        <path d="M40 55c-17-12-9-26 0-39 1 11 13 13 12 26 8-8 8-15 7-19 13 19 5 33-7 36-4 2-8 1-12-4Z" fill="#d77a50"/>
+        <path d="M42 55c-8-8-3-16 2-22 1 7 8 10 5 19-2 4-4 5-7 3Z" fill="#f0ca78"/>
+      </svg>
+    </div>
+
+    <div class="footer">Hecho especialmente para mi noviecita hermosisisisimaaa y pesosaaaa✦</div>
+  </main>
+
+  <script>
+    const giftButton = document.getElementById('giftButton');
+    const giftWrap = document.getElementById('giftWrap');
+    const letter = document.getElementById('loveLetter');
+
+    giftButton.addEventListener('click', () => {
+      const isOpen = giftWrap.classList.toggle('open');
+      letter.classList.toggle('show', isOpen);
+      giftButton.setAttribute('aria-expanded', String(isOpen));
+      giftButton.setAttribute('aria-label', isOpen ? 'Cerrar el regalo' : 'Abrir el regalo');
+      letter.setAttribute('aria-hidden', String(!isOpen));
+      if (isOpen) {
+        window.setTimeout(() => letter.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
+      }
+    });
+
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 34; i++) {
+      const flake = document.createElement('span');
+      flake.style.setProperty('--left', `${Math.random() * 100}%`);
+      flake.style.setProperty('--size', `${2 + Math.random() * 4}px`);
+      flake.style.setProperty('--opacity', `${0.25 + Math.random() * 0.55}`);
+      flake.style.setProperty('--duration', `${8 + Math.random() * 13}s`);
+      flake.style.setProperty('--delay', `${-Math.random() * 18}s`);
+      flake.style.setProperty('--drift', `${-35 + Math.random() * 70}px`);
+      snow.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
